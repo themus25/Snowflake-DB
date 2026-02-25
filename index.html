@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UEFA Champions League Scores</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-logo">
+        <svg class="ucl-star" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="20,2 24.5,14 38,14 27,22 31,34 20,26 9,34 13,22 2,14 15.5,14" fill="#1a56db" stroke="#fff" stroke-width="0.5"/>
+        </svg>
+        <span class="header-title">UEFA Champions League</span>
+      </div>
+      <nav class="header-nav">
+        <button class="nav-btn active" data-view="scores">Scores</button>
+        <button class="nav-btn" data-view="standings">Standings</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="main">
+
+    <!-- SCORES VIEW -->
+    <section id="view-scores" class="view active">
+      <div class="section-header">
+        <h2>Matchday Results</h2>
+        <span class="badge">2024/25 Season</span>
+      </div>
+      <div class="matchday-tabs" id="matchday-tabs"></div>
+      <div class="matches-grid" id="matches-grid"></div>
+    </section>
+
+    <!-- STANDINGS VIEW -->
+    <section id="view-standings" class="view">
+      <div class="section-header">
+        <h2>League Phase Standings</h2>
+        <span class="badge">2024/25</span>
+      </div>
+      <div class="standings-legend">
+        <span class="legend-dot knockout"></span> Direct Knockout (1–8)
+        <span class="legend-dot playoff" style="margin-left:16px"></span> Playoff (9–24)
+        <span class="legend-dot eliminated" style="margin-left:16px"></span> Eliminated (25–36)
+      </div>
+      <div class="table-wrapper">
+        <table class="standings-table" id="standings-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th class="team-col">Team</th>
+              <th title="Played">P</th>
+              <th title="Won">W</th>
+              <th title="Draw">D</th>
+              <th title="Lost">L</th>
+              <th title="Goals For">GF</th>
+              <th title="Goals Against">GA</th>
+              <th title="Goal Difference">GD</th>
+              <th title="Points">Pts</th>
+              <th class="form-col" title="Last 5">Form</th>
+            </tr>
+          </thead>
+          <tbody id="standings-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MATCH DETAIL MODAL -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="match-modal">
+      <button class="modal-close" id="modal-close">&times;</button>
+
+      <!-- Score header -->
+      <div class="modal-score-header" id="modal-score-header"></div>
+
+      <!-- Tabs -->
+      <div class="modal-tabs">
+        <button class="modal-tab active" data-tab="lineups">Lineups</button>
+        <button class="modal-tab" data-tab="form">Last 5 Games</button>
+      </div>
+
+      <!-- Lineups tab -->
+      <div class="modal-tab-content active" id="tab-lineups">
+        <div class="lineups-container" id="lineups-container"></div>
+      </div>
+
+      <!-- Form tab -->
+      <div class="modal-tab-content" id="tab-form">
+        <div class="form-container" id="form-container"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
